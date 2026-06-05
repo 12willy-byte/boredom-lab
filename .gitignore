@@ -1,0 +1,6 @@
+# Initialize git for website
+apk/
+*.apk
+.DS_Store
+
+*.exe
