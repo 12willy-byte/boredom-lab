@@ -5,6 +5,9 @@
 (function () {
   'use strict';
 
+  // GitHub Release download base URL
+  var RELEASE_BASE = 'https://github.com/12willy-byte/boredom-lab/releases/download/v1.0.0/';
+
   // --- State ---
   var state = {
     filterType: 'all',
@@ -85,7 +88,7 @@
   // --- Card Rendering ---
   function handleCardDownload(e, exp) {
     e.stopPropagation();
-    var apkPath = './apk/' + exp.apkFile;
+    var apkPath = RELEASE_BASE + exp.apkFile;
     var link = document.createElement('a');
     link.href = apkPath;
     link.download = exp.apkFile;
@@ -227,7 +230,7 @@
     dom.modalLabNote.textContent = note;
 
     // Set up download button
-    var apkPath = './apk/' + exp.apkFile;
+    var apkPath = RELEASE_BASE + exp.apkFile;
     dom.modalDlBtn.href = apkPath;
     dom.modalDlBtn.setAttribute('download', exp.apkFile);
     dom.modalDlInfo.textContent = exp.apkFile + ' · ' + exp.apkSize;
@@ -292,7 +295,7 @@
         dom.pickerResult.classList.remove('hidden');
 
         // Set up download link
-        var apkPath = './apk/' + target.apkFile;
+        var apkPath = RELEASE_BASE + target.apkFile;
         dom.pickerResultDl.href = apkPath;
         dom.pickerResultDl.setAttribute('download', target.apkFile);
         dom.pickerResultDl.style.display = 'inline-block';

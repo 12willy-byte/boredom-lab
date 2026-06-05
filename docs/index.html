@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>无聊实验室 — Boredom Lab | 100个毫无意义但有趣的体验</title>
+  <meta name="description" content="无聊实验室包含100个毫无意义但有趣的交互体验。每个体验独立下载APK。观察白墙、数米粒、捏泡泡纸……纯粹消磨时间。">
+  <meta name="keywords" content="无聊实验室, Boredom Lab, 杀时间, 无聊应用, Android APK, 小游戏, 消磨时间, 打赏, 许愿池">
+  <meta name="author" content="Boredom Lab">
+  <meta name="theme-color" content="#0f0f1a">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="无聊实验室 — Boredom Lab">
+  <meta property="og:description" content="100个毫无意义但有趣的体验，每个独立下载。无聊时的终极解药。">
+  <meta property="og:image" content="./assets/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="无聊实验室">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="./css/style.css">
+
+  <!-- Preload -->
+  <link rel="preload" href="./js/data.js" as="script">
+</head>
+<body>
+
+  <!-- Background Particles Canvas -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Floating lab equipment (hero section) -->
+  <section id="hero">
+    <span class="hero-float">🧪</span>
+    <span class="hero-float">🔬</span>
+    <span class="hero-float">⚗️</span>
+    <span class="hero-float">🧫</span>
+    <span class="hero-float">💊</span>
+    <span class="hero-float">🫧</span>
+
+    <img class="hero-logo" src="./assets/icon.png" alt="无聊实验室 Logo" width="120" height="120" onerror="this.style.display='none'">
+
+    <h1 class="hero-title">无聊实验室</h1>
+    <p class="hero-tagline">100个毫无意义但有趣的体验 · 每个独立下载</p>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-value">100</div>
+        <div class="hero-stat-label">独立 APK</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value">63</div>
+        <div class="hero-stat-label">观察型 App</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value">37</div>
+        <div class="hero-stat-label">玩耍型小游戏</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value">9</div>
+        <div class="hero-stat-label">分类领域</div>
+      </div>
+    </div>
+
+    <a href="#gallery" class="btn-download-hero">🧪 浏览全部体验</a>
+    <p class="hero-version">v1.0 · Android · 每个 ~35 MB · 持续更新中</p>
+
+    <!-- Boredom Meter -->
+    <div class="boredom-gauge-container">
+      <p class="boredom-gauge-label">🧭 无聊指数测量仪</p>
+      <div class="boredom-gauge">
+        <div class="gauge-bg"></div>
+        <div class="gauge-needle" id="gauge-needle-hero"></div>
+      </div>
+      <div class="gauge-labels">
+        <span>有点无聊</span>
+        <span>相当无聊</span>
+        <span>非常无聊</span>
+        <span>极度无聊!!!</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Navigation -->
+  <nav id="nav">
+    <div class="nav-brand">
+      <span class="brand-icon">🧪</span>
+      <span>无聊实验室</span>
+    </div>
+    <div class="nav-actions">
+      <div class="nav-boredom">
+        <span>无聊指数</span>
+        <input type="range" id="nav-boredom-slider" min="0" max="100" value="0" title="拖拽调整无聊指数">
+        <span class="nav-boredom-level" id="nav-boredom-label">0%</span>
+      </div>
+      <a href="#gallery" class="btn-download-nav">🎯 体验</a>
+      <a href="#donate" class="btn-download-nav" style="background:var(--accent-gold);color:#000;">💰 打赏</a>
+      <a href="#wishing-pool" class="btn-download-nav" style="background:var(--accent-app);">🪄 许愿</a>
+    </div>
+  </nav>
+
+  <!-- Gallery Section -->
+  <section id="gallery">
+    <!-- Filter Bar -->
+    <div id="filter-bar">
+      <div class="filter-group" id="type-filters">
+        <button class="filter-pill active" data-type="all">全部 (100)</button>
+        <button class="filter-pill type-app" data-type="app">🔵 观察型 (63)</button>
+        <button class="filter-pill type-game" data-type="game">🔴 玩耍型 (37)</button>
+      </div>
+      <span class="filter-divider"></span>
+      <div class="filter-group" id="category-filters">
+        <!-- Rendered by JS -->
+      </div>
+      <span class="filter-divider"></span>
+      <input type="text" id="search-input" placeholder="🔍 搜索体验..." maxlength="30">
+      <span class="result-count" id="result-count">100 个体验</span>
+    </div>
+
+    <!-- Experience Grid -->
+    <div id="experience-grid">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- No Results -->
+    <div id="no-results" class="hidden">
+      <span class="no-results-icon">🔬</span>
+      <p class="no-results-text">实验未发现匹配项</p>
+      <p style="color: var(--text-muted); font-size: 14px; margin-top: var(--space-2);">
+        请尝试调整筛选条件，无聊的探索也是一种乐趣
+      </p>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Random Picker Section -->
+  <section id="random-picker">
+    <h2 class="picker-title">🎰 选择困难症？</h2>
+    <p class="picker-subtitle">让实验室为你随机挑选一个无聊体验</p>
+
+    <div class="picker-display" id="picker-display">
+      <span style="font-size:48px">🧪</span>
+    </div>
+
+    <div class="picker-result hidden" id="picker-result">
+      <div class="picker-result-name" id="picker-result-name"></div>
+      <div class="picker-result-desc" id="picker-result-desc"></div>
+      <div style="margin-top: var(--space-3);">
+        <a href="#" class="btn-download-small" id="picker-result-dl" style="display:none;">📥 下载此体验 APK</a>
+      </div>
+    </div>
+
+    <button class="btn-random" id="btn-random">
+      🎲 我太无聊了，帮我选一个！
+    </button>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Donate Section -->
+  <section id="donate">
+    <h2 class="section-title">💰 实验经费募集</h2>
+    <p class="section-subtitle">制造无聊也是需要成本的！如果这些无聊的东西让你会心一笑，欢迎打赏支持。</p>
+
+    <div class="donate-grid">
+      <!-- Fun Tip -->
+      <div class="donate-card">
+        <div class="donate-card-icon">🎉</div>
+        <h3>觉得好玩打赏</h3>
+        <p>这100个无聊的体验让你消磨了几分钟？随意打赏支持更多无聊创意！</p>
+        <div class="donate-qr-placeholder" id="qr-fun">
+          <div class="qr-inner">
+            <span class="qr-emoji">📱</span>
+            <span class="qr-text">微信 / 支付宝</span>
+            <span class="qr-hint">扫描二维码打赏</span>
+          </div>
+        </div>
+        <p class="donate-note">每一分无聊经费都将用于制造更多无聊 🧪</p>
+      </div>
+
+      <!-- Wish Tip -->
+      <div class="donate-card donate-card-wish">
+        <div class="donate-card-icon">🌟</div>
+        <h3>愿望打赏</h3>
+        <p>有什么想实现的无聊功能？打赏并许愿，你的愿望会被优先开发！</p>
+        <div class="donate-qr-placeholder" id="qr-wish">
+          <div class="qr-inner">
+            <span class="qr-emoji">💫</span>
+            <span class="qr-text">愿望打赏通道</span>
+            <span class="qr-hint">扫码打赏后去许愿池留言</span>
+          </div>
+        </div>
+        <p class="donate-note">打赏后在下方许愿池写下你的愿望 ⬇️</p>
+      </div>
+    </div>
+
+    <p class="donate-footer-note">⚠️ 实验室声明：所有打赏将用于服务器费用、咖啡因补给和新无聊项目的开发。</p>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Wishing Pool Section -->
+  <section id="wishing-pool">
+    <h2 class="section-title">🪄 许愿池</h2>
+    <p class="section-subtitle">想让我们做什么无聊的小项目？在这里许愿吧！<br>每个愿望都会被认真对待（然后可能被做成一款无聊的App）</p>
+
+    <!-- Giscus Comment Widget -->
+    <div class="wishing-container" id="wishing-comments">
+      <div class="wishing-intro">
+        <span class="wishing-intro-icon">🧞</span>
+        <p>许愿池使用 GitHub 登录评论，你的愿望会被永久记录。</p>
+        <p style="font-size:12px;color:var(--text-muted);">需要 GitHub 账号 · 评论即许愿 · 点赞最多的愿望优先开发</p>
+      </div>
+
+      <!-- Giscus will load here -->
+      <div id="giscus-container">
+        <script src="https://giscus.app/client.js"
+          data-repo="12willy-byte/boredom-lab"
+          data-repo-id="R_kgDOXXXXXX"
+          data-category="Wishes"
+          data-category-id="DIC_kwDOXXXXXX"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="https://unpkg.com/giscus/themes/dark_dimmed.css"
+          data-lang="zh-CN"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async>
+        </script>
+      </div>
+
+      <!-- Fallback when Giscus not configured -->
+      <div id="wishing-fallback" class="wishing-fallback">
+        <h4>💬 本地许愿板</h4>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:var(--space-4);">Giscus 评论系统尚未配置。你可以在这里留言（存储在本地浏览器中）。</p>
+        <form id="wish-form">
+          <input type="text" id="wish-name" placeholder="你的昵称" maxlength="20" required>
+          <textarea id="wish-content" placeholder="写下你的愿望……想要什么无聊的体验？" rows="3" maxlength="500" required></textarea>
+          <button type="submit" class="btn-random" style="font-size:14px;padding:8px 20px;">🪄 投币许愿</button>
+        </form>
+        <div id="wish-list" class="wish-list">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <div class="footer-brand">🧪 无聊实验室</div>
+    <p>100个独立体验 · v1.0 · 2026</p>
+    <p style="margin-top: var(--space-2);">Made for killing time. No productivity here.</p>
+    <div class="footer-links">
+      <a href="#hero">回到顶部</a>
+      <a href="#gallery">体验列表</a>
+      <a href="#random-picker">随机推荐</a>
+      <a href="#donate">打赏支持</a>
+      <a href="#wishing-pool">许愿池</a>
+    </div>
+  </footer>
+
+  <!-- Experience Detail Modal -->
+  <div class="modal-overlay hidden" id="modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close" title="关闭">&times;</button>
+      <span class="modal-icon" id="modal-icon"></span>
+      <h2 class="modal-name" id="modal-name"></h2>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-meta">
+        <span class="modal-badge type-badge" id="modal-type-badge"></span>
+        <span class="modal-badge cat-badge" id="modal-cat-badge"></span>
+      </div>
+      <p class="modal-id" id="modal-id"></p>
+      <div class="modal-lab-note" id="modal-lab-note"></div>
+      <div class="modal-download" id="modal-download">
+        <a href="#" class="btn-download-main" id="modal-dl-btn" download>📥 下载此体验 APK</a>
+        <span class="modal-dl-info" id="modal-dl-info"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Boredom Alert Banner -->
+  <div id="boredom-alert" class="hidden">
+    ⚠ 警告：极度无聊警报！请立即打开无聊实验室缓解症状 ⚠
+  </div>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top" title="回到顶部">⬆</button>
+
+  <!-- Scripts -->
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+
+</body>
+</html>
